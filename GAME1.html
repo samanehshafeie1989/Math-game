@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی آموزشی اعداد صحیح - پایه ششم</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Vazirmatn -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <!-- Tone.js for Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        .bounce-slow {
+            animation: bounce 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 0 25px rgba(59, 130, 246, 0.7); }
+        }
+        .glow-card {
+            animation: pulseGlow 3s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 min-h-screen text-gray-800 flex flex-col justify-between">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 px-4 py-3 border-b border-indigo-100">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-2xl shadow-md">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-indigo-900 text-sm md:text-base">دبستان شاهد نرگس</h1>
+                    <p class="text-[11px] text-indigo-500 font-bold">طراح: خانم شفیعی | ریاضی پایه ششم</p>
+                </div>
+            </div>
+            <div id="global-stats" class="hidden flex items-center space-x-3 space-x-reverse bg-indigo-50 px-3 py-1.5 rounded-full text-xs font-bold text-indigo-700">
+                <span><i class="fa-solid fa-star text-amber-500 ml-1"></i> امتیاز: <span id="score-val">0</span></span>
+                <span><i class="fa-solid fa-heart text-rose-500 ml-1"></i> جان: <span id="lives-val">3</span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-3xl w-full mx-auto p-4 flex-grow flex flex-col justify-center my-4">
+
+        <!-- 1. Welcome Screen -->
+        <div id="screen-welcome" class="bg-white rounded-3xl shadow-xl p-6 md:p-10 text-center border-4 border-indigo-200 glow-card relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-pink-200 rounded-full opacity-30 pointer-events-none"></div>
+            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-200 rounded-full opacity-30 pointer-events-none"></div>
+
+            <div class="w-24 h-24 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg bounce-slow">
+                <i class="fa-solid fa-plus-minus text-white text-4xl"></i>
+            </div>
+
+            <h2 class="text-2xl md:text-3xl font-black text-indigo-900 mb-2">سرزمین اعداد صحیح!</h2>
+            <p class="text-gray-600 text-sm md:text-base max-w-md mx-auto mb-8 leading-relaxed">
+                آماده یادگیری باش!
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <button onclick="switchScreen('screen-learn')" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-4 px-6 rounded-2xl shadow-md hover:shadow-xl hover:scale-105 transition transform flex flex-col items-center justify-center space-y-2">
+                    <i class="fa-solid fa-book-open-reader text-2xl"></i>
+                    <span>بخش اول: آموزش محور اعداد</span>
+                </button>
+                <button onclick="switchScreen('screen-compare')" class="bg-gradient-to-r from-purple-500 to-pink-600 text-white font-bold py-4 px-6 rounded-2xl shadow-md hover:shadow-xl hover:scale-105 transition transform flex flex-col items-center justify-center space-y-2">
+                    <i class="fa-solid fa-scale-balanced text-2xl"></i>
+                    <span>بخش دوم: مسابقه مقایسه</span>
+                </button>
+                <button onclick="switchScreen('screen-adventure')" class="bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold py-4 px-6 rounded-2xl shadow-md hover:shadow-xl hover:scale-105 transition transform flex flex-col items-center justify-center space-y-2">
+                    <i class="fa-solid fa-mountain text-2xl"></i>
+                    <span>بخش سوم: چالش کوه و چاه</span>
+                </button>
+            </div>
+
+            <div class="bg-indigo-50/80 rounded-xl p-3 inline-block border border-indigo-100 text-xs text-indigo-700 font-semibold">
+                <i class="fa-solid fa-heart text-rose-500 ml-1"></i> تقدیم به دانش‌آموزان عزیز توسط خانم شفیعی | دبستان شاهد نرگس
+            </div>
+        </div>
+
+        <!-- 2. Interactive Learning Screen -->
+        <div id="screen-learn" class="hidden bg-white rounded-3xl shadow-xl p-6 md:p-8 border-4 border-blue-200">
+            <div class="flex justify-between items-center mb-6">
+                <button onclick="switchScreen('screen-welcome')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-xl font-bold text-sm transition">
+                    <i class="fa-solid fa-arrow-right ml-1"></i> بازگشت
+                </button>
+                <h3 class="text-xl font-black text-blue-900">آموزش محور اعداد</h3>
+            </div>
+
+            <div class="bg-blue-50 rounded-2xl p-4 mb-6 text-center border border-blue-100">
+                <p id="learn-instruction" class="text-blue-900 font-bold text-sm">
+                    روی هر کدام از اعداد روی محور کلیک کنید تا توضیحات مربوطه را ببینید:
+                </p>
+            </div>
+
+            <!-- Visual Reversed Number Line: Exact layout maintained -->
+            <div class="relative py-12 px-4 overflow-x-auto my-6 bg-gradient-to-r from-emerald-50 via-amber-50 to-red-50 rounded-2xl border border-blue-100">
+                <div class="min-w-[650px] flex justify-between items-center px-6 relative">
+                    <!-- Base Track -->
+                    <div class="absolute inset-x-12 top-1/2 -translate-y-1/2 h-3 bg-gradient-to-r from-emerald-400 via-amber-300 to-red-400 rounded-full shadow-inner z-0"></div>
+
+                    <!-- Positives (+5 to +1) -> Left Side -->
+                    <div class="flex space-x-3 space-x-reverse z-10">
+                        <div onclick="selectLearnNumber(5)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shadow-lg group-hover:scale-125 transition text-sm">+5</div>
+                        </div>
+                        <div onclick="selectLearnNumber(4)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shadow-md group-hover:scale-125 transition text-xs">+4</div>
+                        </div>
+                        <div onclick="selectLearnNumber(3)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shadow-md group-hover:scale-125 transition text-xs">+3</div>
+                        </div>
+                        <div onclick="selectLearnNumber(2)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-emerald-400 text-white font-bold flex items-center justify-center shadow-md group-hover:scale-125 transition text-xs">+2</div>
+                        </div>
+                        <div onclick="selectLearnNumber(1)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-emerald-400 text-white font-bold flex items-center justify-center shadow-md group-hover:scale-125 transition text-xs">+1</div>
+                        </div>
+                    </div>
+
+                    <!-- Zero -> Center -->
+                    <div class="z-10">
+                        <div onclick="selectLearnNumber(0)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-11 h-11 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center shadow-lg group-hover:scale-125 transition text-base">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Negatives (-1 to -5) -> Right Side -->
+                    <div class="flex space-x-3 space-x-reverse z-10">
+                        <div onclick="selectLearnNumber(-1)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-red-400 text-white font-bold flex items-center justify-center shadow-md group-hover:scale-125 transition text-xs">-1</div>
+                        </div>
+                        <div onclick="selectLearnNumber(-2)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-red-400 text-white font-bold flex items-center justify-center shadow-md group-hover:scale-125 transition text-xs">-2</div>
+                        </div>
+                        <div onclick="selectLearnNumber(-3)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-red-500 text-white font-bold flex items-center justify-center shadow-md group-hover:scale-125 transition text-xs">-3</div>
+                        </div>
+                        <div onclick="selectLearnNumber(-4)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-red-500 text-white font-bold flex items-center justify-center shadow-md group-hover:scale-125 transition text-xs">-4</div>
+                        </div>
+                        <div onclick="selectLearnNumber(-5)" class="cursor-pointer group flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-red-600 text-white font-bold flex items-center justify-center shadow-md group-hover:scale-125 transition text-xs">-5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explanation Card with updated phrasing -->
+            <div id="learn-details" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white p-5 rounded-2xl shadow-lg mt-6 text-center">
+                <h4 id="learn-title" class="font-bold text-lg mb-1">راهنمای یادگیری</h4>
+                <p id="learn-desc" class="text-sm opacity-90">روی هر کدام از اعداد روی محور کلیک کنید تا اطلاعات آن را ببینید.</p>
+            </div>
+        </div>
+
+        <!-- 3. Comparison Game Screen -->
+        <div id="screen-compare" class="hidden bg-white rounded-3xl shadow-xl p-6 md:p-8 border-4 border-purple-200">
+            <div class="flex justify-between items-center mb-4">
+                <button onclick="switchScreen('screen-welcome')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-xl font-bold text-sm transition">
+                    <i class="fa-solid fa-arrow-right ml-1"></i> بازگشت
+                </button>
+                <div class="text-xs font-bold bg-purple-100 text-purple-700 px-3 py-1.5 rounded-full">
+                    مرحله <span id="comp-stage">1</span> از 8
+                </div>
+            </div>
+
+            <div class="text-center my-6">
+                <h3 class="text-lg font-black text-purple-900 mb-2">مقایسه اعداد صحیح</h3>
+                <p class="text-gray-500 text-xs">علامت مناسب را انتخاب کنید (&lt;, &gt;, =)</p>
+            </div>
+
+            <!-- Numbers Comparison Box -->
+            <div class="flex justify-center items-center space-x-6 space-x-reverse my-8">
+                <div id="comp-num1" class="w-24 h-24 bg-gradient-to-br from-indigo-100 to-indigo-200 rounded-3xl flex items-center justify-center text-3xl font-black text-indigo-900 shadow-inner border-2 border-indigo-300">
+                    -5
+                </div>
+                <div id="comp-sign-display" class="w-16 h-16 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center text-3xl font-black border-2 border-dashed border-purple-300 animate-pulse">
+                    ؟
+                </div>
+                <div id="comp-num2" class="w-24 h-24 bg-gradient-to-br from-indigo-100 to-indigo-200 rounded-3xl flex items-center justify-center text-3xl font-black text-indigo-900 shadow-inner border-2 border-indigo-300">
+                    +3
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto my-6">
+                <button onclick="checkComparison('>')" class="bg-gradient-to-br from-purple-600 to-indigo-600 text-white font-black text-2xl py-4 rounded-2xl shadow-md hover:scale-105 transition">
+                    &gt;
+                </button>
+                <button onclick="checkComparison('=')" class="bg-gradient-to-br from-purple-600 to-indigo-600 text-white font-black text-2xl py-4 rounded-2xl shadow-md hover:scale-105 transition">
+                    =
+                </button>
+                <button onclick="checkComparison('<')" class="bg-gradient-to-br from-purple-600 to-indigo-600 text-white font-black text-2xl py-4 rounded-2xl shadow-md hover:scale-105 transition">
+                    &lt;
+                </button>
+            </div>
+
+            <!-- Feedback Message -->
+            <div id="comp-feedback" class="text-center font-bold text-sm h-8 mt-4"></div>
+        </div>
+
+        <!-- 4. Adventure / Challenge Screen -->
+        <div id="screen-adventure" class="hidden bg-white rounded-3xl shadow-xl p-6 md:p-8 border-4 border-amber-200">
+            <div class="flex justify-between items-center mb-4">
+                <button onclick="switchScreen('screen-welcome')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-xl font-bold text-sm transition">
+                    <i class="fa-solid fa-arrow-right ml-1"></i> بازگشت
+                </button>
+                <h3 class="text-xl font-black text-amber-900">چالش کوهنورد و چاه</h3>
+            </div>
+
+            <div class="mt-4 text-center">
+                <div id="adv-question" class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-900 font-bold text-base mb-6">
+                    سوال اینجا نمایش داده می‌شود...
+                </div>
+
+                <div id="adv-options" class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <!-- Dynamic options injected via JS -->
+                </div>
+            </div>
+
+            <div id="adv-feedback" class="text-center font-bold text-sm h-8 mt-4"></div>
+        </div>
+
+        <!-- 5. Victory Screen -->
+        <div id="screen-victory" class="hidden bg-white rounded-3xl shadow-xl p-8 text-center border-4 border-emerald-300">
+            <div class="w-24 h-24 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow">
+                <i class="fa-solid fa-trophy text-4xl"></i>
+            </div>
+            <h3 class="text-2xl font-black text-emerald-900 mb-2">تبریک قهرمان!</h3>
+            <p class="text-gray-600 text-sm mb-6">شما چالش‌های اعداد صحیح را با موفقیت به اتمام رساندید.</p>
+            <div class="bg-emerald-50 p-4 rounded-2xl mb-6 inline-block border border-emerald-100">
+                <p class="text-emerald-800 font-bold text-lg">امتیاز نهایی شما: <span id="final-score" class="text-2xl">0</span></p>
+            </div>
+            <div>
+                <button onclick="resetGame()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-2xl shadow-md transition">
+                    <i class="fa-solid fa-rotate-right ml-2"></i> بازی مجدد
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 text-xs text-gray-500 font-semibold border-t border-gray-100 bg-white/50">
+        طراحی‌شده با عشق برای دانش‌آموزان پایه ششم | دبستان شاهد نرگس (خانم شفیعی)
+    </footer>
+
+    <!-- Notification Message Box -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl text-center border-4 border-indigo-200">
+            <div id="modal-icon" class="text-4xl mb-3">🎉</div>
+            <h4 id="modal-title" class="font-black text-lg text-indigo-900 mb-1">پیام</h4>
+            <p id="modal-text" class="text-gray-600 text-sm mb-6">متن پیام...</p>
+            <button onclick="closeModal()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-2xl shadow transition">
+                متوجه شدم!
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Game Logic -->
+    <script>
+        let score = 0;
+        let lives = 3;
+        let currentCompIndex = 0;
+        let comparisonData = [];
+
+        let synth;
+        try {
+            synth = new Tone.Synth().toDestination();
+        } catch(e) {}
+
+        function playSound(type) {
+            try {
+                Tone.start();
+                if (type === 'success') {
+                    synth.triggerAttackRelease("C5", "8n");
+                    setTimeout(() => synth.triggerAttackRelease("E5", "8n"), 100);
+                    setTimeout(() => synth.triggerAttackRelease("G5", "4n"), 200);
+                } else if (type === 'error') {
+                    synth.triggerAttackRelease("G3", "8n");
+                    setTimeout(() => synth.triggerAttackRelease("C3", "4n"), 150);
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease("A4", "16n");
+                }
+            } catch(e) {}
+        }
+
+        function switchScreen(screenId) {
+            playSound('click');
+            ['screen-welcome', 'screen-learn', 'screen-compare', 'screen-adventure', 'screen-victory'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+
+            const globalStats = document.getElementById('global-stats');
+            if (screenId === 'screen-welcome' || screenId === 'screen-victory') {
+                globalStats.classList.add('hidden');
+            } else {
+                globalStats.classList.remove('hidden');
+            }
+
+            if (screenId === 'screen-compare') {
+                initComparisonGame();
+            } else if (screenId === 'screen-adventure') {
+                initAdventureGame();
+            }
+        }
+
+        function showModal(title, text, icon = '🎉') {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = text;
+            document.getElementById('modal-icon').innerText = icon;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            playSound('click');
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function selectLearnNumber(num) {
+            playSound('click');
+            const titleEl = document.getElementById('learn-title');
+            const descEl = document.getElementById('learn-desc');
+
+            if (num > 0) {
+                titleEl.innerText = `عدد مثبت (+${num})`;
+                descEl.innerText = `عدد مثبت سمت راست. این عدد مثبت است که در این محور در سمت راست صفر قرار دارد.`;
+            } else if (num < 0) {
+                titleEl.innerText = `عدد منفی (${num})`;
+                descEl.innerText = `عدد منفی. این عدد منفی است که در این محور در سمت چپ صفر قرار دارد.`;
+            } else {
+                titleEl.innerText = `عدد صفر (0)`;
+                descEl.innerText = `صفر مبدا است؛ نه مثبت است و نه منفی.`;
+            }
+        }
+
+        function initComparisonGame() {
+            currentCompIndex = 0;
+            score = 0;
+            lives = 3;
+            updateStats();
+            comparisonData = [
+                {n1: -5, n2: 3, sign: '<'},
+                {n1: -2, n2: -7, sign: '>'},
+                {n1: 4, n2: 4, sign: '='},
+                {n1: -1, n2: 0, sign: '<'},
+                {n1: 6, n2: -6, sign: '>'},
+                {n1: -8, n2: -3, sign: '<'},
+                {n1: 0, n2: -4, sign: '>'},
+                {n1: 2, n2: 5, sign: '<'}
+            ];
+            loadNextComparison();
+        }
+
+        function loadNextComparison() {
+            if (currentCompIndex >= comparisonData.length || lives <= 0) {
+                switchScreen('screen-victory');
+                document.getElementById('final-score').innerText = score;
+                confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+                return;
+            }
+
+            document.getElementById('comp-stage').innerText = currentCompIndex + 1;
+            const currentQ = comparisonData[currentCompIndex];
+            
+            document.getElementById('comp-num1').innerText = currentQ.n1 >= 0 ? `+${currentQ.n1}` : currentQ.n1;
+            document.getElementById('comp-num2').innerText = currentQ.n2 >= 0 ? `+${currentQ.n2}` : currentQ.n2;
+            document.getElementById('comp-sign-display').innerText = '؟';
+            document.getElementById('comp-feedback').innerText = '';
+        }
+
+        function checkComparison(selectedSign) {
+            const currentQ = comparisonData[currentCompIndex];
+            const feedbackEl = document.getElementById('comp-feedback');
+            document.getElementById('comp-sign-display').innerText = selectedSign;
+
+            if (selectedSign === currentQ.sign) {
+                playSound('success');
+                score += 10;
+                feedbackEl.innerHTML = `<span class="text-emerald-600"><i class="fa-solid fa-circle-check ml-1"></i> آفرین! پاسخ کاملاً درست است.</span>`;
+                confetti({ particleCount: 40 });
+                currentCompIndex++;
+                updateStats();
+                setTimeout(loadNextComparison, 1500);
+            } else {
+                playSound('error');
+                lives--;
+                updateStats();
+                feedbackEl.innerHTML = `<span class="text-rose-600"><i class="fa-solid fa-circle-xmark ml-1"></i> اشتباه بود! دوباره تلاش کنید.</span>`;
+                if (lives <= 0) {
+                    setTimeout(() => {
+                        showModal("بازی تمام شد!", "جان‌های شما تمام شد. دوباره امتحان کنید!", "💡");
+                        switchScreen('screen-welcome');
+                    }, 1500);
+                }
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('score-val').innerText = score;
+            document.getElementById('lives-val').innerText = lives;
+        }
+
+        let advStep = 0;
+        const advChallenges = [
+            {q: "دمای تبریز ۳- درجه است و ۵ درجه گرم‌تر می‌شود. دمای جدید چند است؟", options: ["+2", "-2", "+8", "-8"], correct: "+2"},
+            {q: "غواصی در عمق ۴- متری دریاست و ۳ متر دیگر به سمت پایین می‌رود. موقعیت جدید کجاست؟", options: ["-1", "-7", "+7", "+1"], correct: "-7"},
+            {q: "شما ۵ تومان بدهکارید (-5) و پدرتان ۱۰ تومان به شما هدیه می‌دهد (+10). وضعیت شما چیست؟", options: ["-5", "+5", "+15", "-15"], correct: "+5"}
+        ];
+
+        function initAdventureGame() {
+            advStep = 0;
+            loadAdventureQuestion();
+        }
+
+        function loadAdventureQuestion() {
+            if (advStep >= advChallenges.length) {
+                switchScreen('screen-victory');
+                document.getElementById('final-score').innerText = score + 50;
+                confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+                return;
+            }
+
+            const challenge = advChallenges[advStep];
+            document.getElementById('adv-question').innerText = challenge.q;
+            document.getElementById('adv-feedback').innerText = '';
+
+            const optionsContainer = document.getElementById('adv-options');
+            optionsContainer.innerHTML = '';
+
+            challenge.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-3 px-4 rounded-xl border border-amber-300 shadow transition text-lg";
+                btn.innerText = opt;
+                btn.onclick = () => checkAdventureAnswer(opt, challenge.correct);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAdventureAnswer(selected, correct) {
+            const feedbackEl = document.getElementById('adv-feedback');
+            if (selected === correct) {
+                playSound('success');
+                score += 20;
+                updateStats();
+                feedbackEl.innerHTML = `<span class="text-emerald-600 font-bold">آفرین! پاسخ درست بود!</span>`;
+                confetti({ particleCount: 40 });
+                advStep++;
+                setTimeout(loadAdventureQuestion, 1800);
+            } else {
+                playSound('error');
+                feedbackEl.innerHTML = `<span class="text-rose-600 font-bold">دوباره فکر کن!</span>`;
+            }
+        }
+
+        function resetGame() {
+            score = 0;
+            lives = 3;
+            updateStats();
+            switchScreen('screen-welcome');
+        }
+    </script>
+</body>
+</html>
